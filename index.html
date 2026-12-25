@@ -42,7 +42,7 @@ header .wrap{height:clamp(72px,6.2vw,96px)}
 .copy a{pointer-events:auto}
 .eyebrow{gap:10px;color:#54554f;font-size:13px;font-weight:500;letter-spacing:.08em}
 .eyebrow:before{width:8px;height:8px}
-h1{font-family:"Helvetica Neue",Arial,sans-serif;font-size:clamp(56px,8.25vw,142px);line-height:.91;font-weight:600;letter-spacing:-.083em;margin:clamp(24px,2.3vw,42px) 0 clamp(21px,2vw,38px) -.052em}
+h1{font-family:"Helvetica Neue",Arial,sans-serif;font-size:clamp(56px,7.86vw,135px);line-height:.91;font-weight:600;letter-spacing:-.055em;margin:clamp(24px,2.3vw,42px) 0 clamp(21px,2vw,38px) -.052em}
 h1 span{display:block}
 h1 i{display:inline-block;width:.143em;height:.143em;border-radius:50%;background:var(--hot);margin-left:.058em}
 .subject{font-weight:500;font-size:clamp(15px,1.42vw,24px);letter-spacing:-.02em;line-height:1.58;text-wrap:balance}
@@ -178,12 +178,12 @@ footer .flex{gap:24px;flex-wrap:wrap}
 .git{margin-left:auto;margin-right:15px;font-size:0}.git svg:last-child{display:none}.git{gap:0}
 header .wrap{height:62px}.brand{font-size:19px;gap:7px}
 .hero{padding:37px 0 26px;gap:29px}
-h1{font-size:16.35vw;line-height:.93;margin-top:19px;margin-bottom:17px}
+h1{font-size:15.7vw;line-height:.93;margin-top:19px;margin-bottom:17px}
 .subject{font-size:clamp(14px,3.93vw,20px);white-space:nowrap}
 .eyebrow{font-size:12px}.eyebrow:before{width:7px;height:7px}
 .links{gap:23px;margin-top:22px}.action{font-size:13px;gap:8px}.primary{height:44px;padding:0 18px;gap:15px}
 .field,.zoomed .field{aspect-ratio:1.39}
-.figureTag{font-size:9px;left:16px;letter-spacing:.015em}
+#timeLabel{display:none}.figureTag{font-size:9px;left:16px;letter-spacing:.015em}
 .cross{width:8px;height:8px}
 #form{width:106%;height:100%;left:-3%;top:0}
 .tools{right:10px;bottom:-4px;gap:4px}.round{width:36px;height:36px}.round svg{width:15px;height:15px}
@@ -234,7 +234,7 @@ footer{padding:30px 0}
 <div class="field" title="左右拖动，移动观测窗口">
 <canvas id="form" role="img" aria-label="128 个环代表 128 个采样点，橙色环对应下方时间轴中选定的观测窗口。曲面为参数艺术示意。"></canvas>
 <i class="cross tl"></i><i class="cross tr"></i><i class="cross bl"></i><i class="cross br"></i>
-<span class="figureTag">128 SAMPLES</span>
+<span class="figureTag">128 SAMPLES</span><span id="timeLabel" class="figureTag" style="top:auto;bottom:0;background:var(--paper);padding-right:5px"></span>
 </div>
 <div class="tools">
 <button class="round" id="motion" aria-label="暂停动画" title="暂停动画"><svg class="off" viewBox="0 0 24 24" style="stroke-width:3"><path d="M8 5v14m8-14v14"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button>
@@ -249,7 +249,7 @@ footer{padding:30px 0}
 </section>
 <section class="wrap block" id="research">
 <div class="split"><div><div class="en">METHODS</div><h2 class="heading">研究方法</h2></div>
-<div><p class="lead">短时波动很容易淹没在整段信号的平均值里。把观测窗口缩小，再把多个指标放在同一条时间轴上，就能追问<em>哪些指标在什么时候发生了变化。</em></p>
+<div><p class="lead">短时波动很容易淹没在整段信号的平均值里。把观测窗口缩小，再把多个指标放在同一条时间轴上，就能看清<em>哪些指标在什么时候发生了变化。</em></p>
 <p class="sub">本课题计划用 TelecomTS 的 5G 测量序列，比较不同尺度下的窗口级异常检测效果，并为每次异常判断保留可复核的测量证据。</p></div></div>
 <div class="trio">
 <article><canvas aria-hidden="true"></canvas><h3>多尺度表征</h3><p>在 128 点全窗口及 4、8、16、32 点候选局部窗口中提取稳健水平、波动、突变与趋势特征。保留必要的物理量纲，用验证集选择尺度。</p></article>
@@ -421,6 +421,7 @@ function update(){
    row.style.setProperty('--n',scales.indexOf(size));
    [...row.children].forEach(b=>b.setAttribute('aria-pressed',String(+b.textContent===size)))
  });
+ $('#timeLabel').textContent=label;
  $('.meta').textContent=label+'  /  '+(size/10).toFixed(1)+' s';
  $('#summary').textContent='窗口均值与全窗均值之差　'+normal.map((row,i)=>{
   const v=round((mean(row.slice(start,stop))-mean(row))*1000)/10;
